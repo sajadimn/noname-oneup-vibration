@@ -1,0 +1,39 @@
+{
+  "name": "noname-oneup-vibration",
+  "displayName": "Vibration",
+  "version": "1.0.0",
+  "unity": "2021.3",
+  "license": "MIT",
+  "type": "Tools",
+  "category": "Utilities",
+  "description": "Vibration and haptics for Android and iOS: Play(HapticType), the phone's own haptic effects, optional spacing and a Vibrated event.",
+  "dependencies": {
+    "com.unity.modules.androidjni": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Example",
+      "description": "A scene with a button for every vibration and haptic.",
+      "path": "Samples~/Example"
+    }
+  ],
+  "hideInEditor": true,
+  "keywords": [
+    "Noname",
+    "OneUp",
+    "Vibration",
+    "Haptics"
+  ],
+  "author": {
+    "name": "OneUp",
+    "email": "imani.sajad92@gmail.com",
+    "url": "https://github.com/sajadimn"
+  },
+  "repository": {
+    "url": "https://github.com/sajadimn/noname-oneup-vibration.git",
+    "type": "git"
+  },
+  "publishConfig": {
+    "registry": "https://github.com/sajadimn/noname-oneup-vibration"
+  }
+}
