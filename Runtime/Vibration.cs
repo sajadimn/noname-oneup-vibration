@@ -121,6 +121,8 @@ public static class Vibration
             VibrateAndroid(pattern, repeat);
         else if (Application.isMobilePlatform)
             VibrateDevice();
+        else if (Application.platform == RuntimePlatform.WebGLPlayer)
+            PlayBale(HapticType.Default);
     }
 
     public static void Cancel()
@@ -141,6 +143,8 @@ public static class Vibration
 #elif UNITY_IOS
         if (Application.platform == RuntimePlatform.IPhonePlayer)
             return _HasVibrator();
+#elif UNITY_WEBGL && ONEUP_BALE
+        return BaleManager.IsInBale;
 #endif
         return false;
     }
@@ -170,6 +174,8 @@ public static class Vibration
             PlayAndroid(type);
         else if (Application.platform == RuntimePlatform.IPhonePlayer)
             PlayIos(type);
+        else if (Application.platform == RuntimePlatform.WebGLPlayer)
+            PlayBale(type);
     }
 
     private static void Raise(HapticType type)
@@ -207,6 +213,39 @@ public static class Vibration
         }
 #if UNITY_IOS
         _VibrateHaptic(haptic);
+#endif
+    }
+
+    private static void PlayBale(HapticType type)
+    {
+#if ONEUP_BALE
+        if (!BaleManager.IsInBale)
+            return;
+
+        switch (type)
+        {
+            case HapticType.Light:
+                BaleManager.Instance.Impact(BaleImpact.Light);
+                break;
+            case HapticType.Heavy:
+                BaleManager.Instance.Impact(BaleImpact.Heavy);
+                break;
+            case HapticType.Selection:
+                BaleManager.Instance.SelectionChanged();
+                break;
+            case HapticType.Success:
+                BaleManager.Instance.Notice(BaleNotice.Success);
+                break;
+            case HapticType.Warning:
+                BaleManager.Instance.Notice(BaleNotice.Warning);
+                break;
+            case HapticType.Error:
+                BaleManager.Instance.Notice(BaleNotice.Error);
+                break;
+            default:
+                BaleManager.Instance.Impact(BaleImpact.Medium);
+                break;
+        }
 #endif
     }
 

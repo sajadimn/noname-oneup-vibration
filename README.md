@@ -10,6 +10,7 @@ Vibration and haptics for Android and iOS, based on [Benoît Freslon's Vibration
 - `Vibration.state`: false turns every vibration off. Saving it is up to your project.
 - `Vibration.minInterval`: seconds between two haptics. 0 (default) plays each at once; above 0, haptics wait in a queue so none is lost, each played at least `minInterval` after the frame of the previous one (unscaled time). `Cancel` and a change of the active scene clear the queue.
 - `Vibration.Vibrated`: an event for every vibration played. `Vibration.logInEditor` logs them in the Editor console.
+- In a web build opened inside Bale, with [noname-oneup-bale](https://github.com/sajadimn/noname-oneup-bale) in the project, every vibration plays as Bale's own haptic feedback (a custom pattern plays one medium impact). Other web pages don't vibrate. The package is optional.
 - The Android build gets `android.permission.VIBRATE` automatically.
 
 ## Dependencies

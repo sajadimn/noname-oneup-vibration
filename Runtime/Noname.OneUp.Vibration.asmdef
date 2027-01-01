@@ -1,7 +1,10 @@
 {
     "name": "Noname.OneUp.Vibration",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "Noname.OneUp.Bale",
+        "Noname.OneUp.Singleton"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
@@ -9,6 +12,12 @@
     "precompiledReferences": [],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "noname-oneup-bale",
+            "expression": "",
+            "define": "ONEUP_BALE"
+        }
+    ],
     "noEngineReferences": false
 }
